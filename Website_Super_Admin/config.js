@@ -12,6 +12,6 @@ window.FD_CONFIG = {
   // Nilai status di database lo. Samakan dengan isi kolom `status` di tabel asli.
   STATUS: {
     order: { placed:'placed', preparing:'preparing', ready:'ready', pickup:'pickup', delivering:'delivering', delivered:'delivered', cancelled:'cancelled' },
-    drone: { standby:'standby', flying:'flying', charging:'charging', maintenance:'maintenance' }
+    drone: { standby:'idle', flying:'flying', charging:'charging', maintenance:'maintenance' }
   }
 };
