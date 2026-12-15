@@ -111,6 +111,6 @@ async function gate(){const{data:{session}}=await sb.auth.getSession();let ok=fa
   authed=ok;$('#login').hidden=ok;$('#app').hidden=!ok;if(ok){await load(UID);render()}else $('#uid').focus()}
 $('#lf').addEventListener('submit',async e=>{e.preventDefault();$('#err').textContent='';
   const{error}=await sb.auth.signInWithPassword({email:$('#uid').value.trim(),password:$('#pwd').value});
-  if(error){$('#err').textContent='Email atau password salah.';return}$('#pwd').value='';gate()});
+  if(error){$('#err').textContent=error.message=='Invalid login credentials'?'Email atau password salah.':'Gagal login: '+error.message;return}$('#pwd').value='';gate()});
 async function logout(){await sb.auth.signOut();authed=false;history.replaceState(null,'',location.pathname);gate()}
 gate();
