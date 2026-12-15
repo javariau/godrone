@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+:root {
+  --fd-brand: #0e9f6e;
+  --fd-brand-dark: #057a55;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  @apply bg-neutral-50 text-neutral-900 antialiased;
+}
+
+/* marker drone (rotasi) */
+.drone-marker {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  background: rgba(14, 159, 110, 0.15);
+  border: 2px solid var(--fd-brand);
+  font-size: 18px;
+  line-height: 1;
+}
+
+/* pulse ring untuk drone terbang */
+@keyframes fd-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(14, 159, 110, 0.45); }
+  70% { box-shadow: 0 0 0 14px rgba(14, 159, 110, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(14, 159, 110, 0); }
+}
+.drone-marker.flying {
+  animation: fd-pulse 1.6s infinite;
+}
+
+.leaflet-container {
+  font: inherit;
+  z-index: 0;
+}
