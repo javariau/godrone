@@ -1,8 +1,8 @@
 // Isi 2 baris ini dari Supabase: Project Settings > API
 // PAKAI anon/publishable key saja. JANGAN PERNAH pakai service_role key di sini.
 window.FD_CONFIG = {
-  SUPABASE_URL: 'https://XXXX.supabase.co',
-  SUPABASE_ANON_KEY: 'ISI_ANON_KEY_DI_SINI',
+  SUPABASE_URL: 'https://supabase.com/dashboard/project/yizdnoilruqyhpvjepsv',
+  SUPABASE_ANON_KEY: 'sb_publishable_3Bm7uRjrJOUuxG9PF1mhZw_sGwfqDQ_',
 
   // true = browser admin ini ikut menggerakkan drone & menulis posisinya ke DB (mode demo)
   // false = console hanya membaca/menulis aksi admin, gerak drone dari sistem lain
