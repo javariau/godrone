@@ -1,6 +1,6 @@
 // /mitra — guard role merchant. Ambil merchant_id milik user, render client.
 import { redirect } from 'next/navigation';
-import { getServiceClient } from '@/lib/supabase-server';
+import { getAnonClient } from '@/lib/supabase-server';
 import { getSession } from '@/lib/session';
 import MitraClient from './MitraClient';
 
@@ -11,7 +11,7 @@ export default async function MitraPage() {
     redirect(session.role === 'admin' ? '/admin' : '/');
   }
 
-  const sb = getServiceClient();
+  const sb = await getAnonClient();
   const { data: mu } = await sb.from('merchant_users').select('merchant_id').eq('user_id', session.id).maybeSingle();
   const merchantId = mu?.merchant_id || null;
   const { data: merchant } = merchantId

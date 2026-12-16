@@ -1,6 +1,7 @@
 // /track/[id] — server guard + ambil data awal, render client tracking.
+// Read via anon client (RLS authenticated); guard ownership tetap di server.
 import { redirect, notFound } from 'next/navigation';
-import { getServiceClient } from '@/lib/supabase-server';
+import { getAnonClient } from '@/lib/supabase-server';
 import { getSession } from '@/lib/session';
 import TrackClient from './TrackClient';
 
@@ -9,7 +10,7 @@ export default async function TrackPage({ params }: { params: Promise<{ id: stri
   if (!session) redirect('/login');
 
   const { id } = await params;
-  const sb = getServiceClient();
+  const sb = await getAnonClient();
   const { data: txn } = await sb.from('transactions').select('*').eq('id', id).maybeSingle();
   if (!txn) notFound();
 

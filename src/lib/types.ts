@@ -1,23 +1,23 @@
 // Tipe data bersama (sesuai skema supabase/schema.sql).
-export type Role = 'user' | 'merchant' | 'admin';
+export type Role = "user" | "merchant" | "admin";
 
 export type TxStatus =
-  | 'placed'
-  | 'preparing'
-  | 'ready'
-  | 'pickup'
-  | 'delivering'
-  | 'delivered'
-  | 'cancelled';
+  | "placed"
+  | "preparing"
+  | "ready"
+  | "pickup"
+  | "delivering"
+  | "delivered"
+  | "cancelled";
 
 export type DroneStatus =
-  | 'idle'
-  | 'assigned'
-  | 'to_pickup'
-  | 'to_destination'
-  | 'returning'
-  | 'charging'
-  | 'maintenance';
+  | "idle"
+  | "assigned"
+  | "to_pickup"
+  | "to_destination"
+  | "returning"
+  | "charging"
+  | "maintenance";
 
 export interface Merchant {
   id: string;
@@ -101,28 +101,28 @@ export interface OrderDetail extends Transaction {
 }
 
 export const TX_STATUS_LABEL: Record<TxStatus, string> = {
-  placed: 'Menunggu konfirmasi',
-  preparing: 'Disiapkan resto',
-  ready: 'Siap dijemput',
-  pickup: 'Drone menjemput',
-  delivering: 'Sedang diantar',
-  delivered: 'Terkirim',
-  cancelled: 'Dibatalkan',
+  placed: "Menunggu konfirmasi",
+  preparing: "Disiapkan resto",
+  ready: "Siap dijemput",
+  pickup: "Drone menjemput",
+  delivering: "Sedang diantar",
+  delivered: "Terkirim",
+  cancelled: "Dibatalkan",
 };
 
 export const DRONE_STATUS_LABEL: Record<DroneStatus, string> = {
-  idle: 'Idle',
-  assigned: 'Ditugaskan',
-  to_pickup: 'Menuju resto',
-  to_destination: 'Mengantar',
-  returning: 'Kembali ke base',
-  charging: 'Isi daya',
-  maintenance: 'Maintenance',
+  idle: "Idle",
+  assigned: "Ditugaskan",
+  to_pickup: "Menuju resto",
+  to_destination: "Mengantar",
+  returning: "Kembali ke base",
+  charging: "Isi daya",
+  maintenance: "Maintenance",
 };
 
-// Area operasi demo (default: kampus UI Depok) — dipakai untuk validasi pin & clamp.
-export const MAP_CENTER: [number, number] = [-6.3638, 106.8327];
+// Area operasi: Kampus Universitas Nusa Putra & Cisaat, Sukabumi
+export const MAP_CENTER: [number, number] = [-6.9055, 106.8732];
 export const MAP_BOUNDS: [[number, number], [number, number]] = [
-  [-6.392, 106.809],
-  [-6.336, 106.856],
+  [-6.925, 106.855], // Batas Barat Daya (Cibolang - Cisaat Selatan)
+  [-6.89, 106.895], // Batas Timur Laut (Cisaat Utara - Cibolang Kaler)
 ];

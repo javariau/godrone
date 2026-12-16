@@ -1,6 +1,6 @@
 // GET /api/merchant/orders — pesanan resto milik mitra login (dengan item).
 import { NextResponse } from 'next/server';
-import { getServiceClient } from '@/lib/supabase-server';
+import { getAnonClient } from '@/lib/supabase-server';
 import { getSession } from '@/lib/session';
 
 export async function GET() {
@@ -10,7 +10,7 @@ export async function GET() {
     return NextResponse.json({ error: 'forbidden' }, { status: 403 });
   }
 
-  const sb = getServiceClient();
+  const sb = await getAnonClient();
   const { data: mu } = await sb.from('merchant_users').select('merchant_id').eq('user_id', session.id).maybeSingle();
   if (!mu) return NextResponse.json({ orders: [] });
 

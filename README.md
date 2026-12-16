@@ -38,14 +38,18 @@ placed → preparing → ready → pickup → delivering → delivered
 
 ## Menjalankan
 
+`server.mjs` (yang dijalankan `npm run dev`) memuat `.env` sendiri sebelum memutuskan mode, jadi cukup set env di `.env` — tidak perlu `export` manual. Saat start, log akan menampilkan mode aktif secara eksplisit:
+
+- `[fooddrone] MODE: DEMO LOKAL (shim SQLite)` → env Supabase belum ada
+- `[fooddrone] MODE: SUPABASE CLOUD (https://…)` → env terbaca, app bicara ke cloud
+
 ### Mode 1 — Demo lokal instan (tanpa Supabase cloud)
 
-Repository ini menyertakan **shim lokal kompatibel Supabase** (`lib/supabase-local/`) — subset GoTrue (auth), PostgREST (REST), dan Realtime WebSocket (protokol Phoenix) di atas SQLite. Shim aktif otomatis saat `SUPABASE_URL` **tidak** di-set.
+Repository ini menyertakan **shim lokal kompatibel Supabase** (`lib/supabase-local/`) — subset GoTrue (auth), PostgREST (REST), dan Realtime WebSocket (protokol Phoenix) di atas SQLite. Shim aktif otomatis saat `SUPABASE_URL` **tidak** di-set di `.env`.
 
 ```bash
 npm install
-node scripts/seed-local.mjs   # 1 resto, 5 menu, 3 drone + 3 akun demo
-npm run dev                   # server di 0.0.0.0:3000
+npm run dev    # server di 0.0.0.0:3000 — data demo di-seed otomatis saat DB kosong
 ```
 
 Buka http://localhost:3000. Akun demo:
@@ -58,7 +62,7 @@ Buka http://localhost:3000. Akun demo:
 
 Data shim tersimpan di `data/fooddrone-local.db` (SQLite WAL). Reset kapan saja: `node scripts/seed-local.mjs`.
 
-> Shim adalah **fallback demo**. Kode aplikasi tetap satu codepath `@supabase/supabase-js` — begitu env Supabase cloud diisi, shim dimatikan otomatis tanpa perubahan kode.
+> Shim adalah **fallback demo**. Kode aplikasi tetap satu codepath `@supabase/supabase-js` — begitu env Supabase cloud diisi, shim dimatikan otomatis tanpa perubahan kode. (Paksa shim walau env ada: `FOODDRONE_FORCE_SHIM=1`.)
 
 ### Mode 2 — Supabase cloud (production)
 
@@ -81,15 +85,20 @@ Data shim tersimpan di `data/fooddrone-local.db` (SQLite WAL). Reset kapan saja:
      ('DR-03', -6.3570, 106.8420, -6.3570, 106.8420);
    ```
    Ganti koordinat sesuai area kampus Anda (dan sesuaikan `MAP_CENTER`/`MAP_BOUNDS` di `src/lib/types.ts`).
-7. Set environment variable:
+7. Salin `.env.example` → `.env`, isi dengan kredensial project Anda:
    ```bash
+   cp .env.example .env
+   ```
+   ```env
    SUPABASE_URL=https://<project>.supabase.co
    SUPABASE_ANON_KEY=<anon key>
    SUPABASE_SERVICE_ROLE_KEY=<service role key>   # HANYA server
    NEXT_PUBLIC_SUPABASE_URL=https://<project>.supabase.co
    NEXT_PUBLIC_SUPABASE_ANON_KEY=<anon key>
    ```
-8. `npm run dev` — engine simulasi otomatis beralih ke backend Supabase (mutasi via service key).
+8. `npm run dev` — pastikan log menampilkan `MODE: SUPABASE CLOUD`. Engine simulasi otomatis beralih ke backend Supabase (mutasi via service key).
+
+> **Kenapa harus lewat `.env`?** `npm run dev` menjalankan `server.mjs` (Node murni) yang **tidak** auto-load `.env` — oleh karena itu `server.mjs` memuatnya sendiri sebelum memutuskan mode. Jika env hanya di-set lewat `export` di shell, itu juga terbaca (shell menang atas `.env`). Kalau masih muncul `MODE: DEMO LOKAL` padahal `.env` sudah diisi: cek nama variabel persis (`SUPABASE_URL`), cek spasi/quote, dan pastikan `FOODDRONE_FORCE_SHIM` tidak `1`.
 
 ### Keamanan
 

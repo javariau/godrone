@@ -33,6 +33,12 @@ function shimDb(): ShimDb | null {
   return (globalThis as any).__FOODDRONE_SHIM_DB__ || null;
 }
 
+// dipanggil instrumentation.ts (mode shim) dengan process.getBuiltinModule —
+// menghindari import node:sqlite yang ditolak bundler Edge Runtime.
+export function bindShimDb(db: unknown) {
+  (globalThis as any).__FOODDRONE_SHIM_DB__ = db;
+}
+
 const shimBackend: Db = {
   async select(table, where = '', params = []) {
     const db = shimDb();

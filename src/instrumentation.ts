@@ -1,18 +1,23 @@
-// Instrumentation Next.js: start drone engine saat server node siap.
-// Hanya untuk runtime nodejs (bukan edge) — cek runtime lebih dulu supaya
-// bundler tidak mencoba mengemas node:sqlite untuk edge.
+// Instrumentation Next.js: start drone engine saat server Node siap.
+// PENTING: jangan import 'node:path' / 'node:sqlite' di file ini (bahkan dinamis) —
+// instrumentation.ts juga di-bundle untuk Edge Runtime dan bundler akan menolak
+// module Node. Gunakan process.getBuiltinModule() yang tidak terdeteksi bundler.
 export async function register() {
   if (process.env.NEXT_RUNTIME !== 'nodejs') return;
-  const { startEngine } = await import('@/lib/sim-engine');
-  // mode shim: buka DB lokal yang sama dengan front-server (WAL, multi-process aman untuk demo)
+
+  const { startEngine, bindShimDb } = await import('@/lib/sim-engine');
+  const getBuiltin = (process as any).getBuiltinModule?.bind(process);
+
+  // mode shim: buka DB lokal yang sama dengan front-server (WAL, multi-process).
+  // Path DB di-inject server.mjs via FOODDRONE_DB_PATH (bukan cwd, agar aman
+  // dari perbedaan working directory).
   const url = process.env.SUPABASE_URL || '';
-  if (!url || url.includes('127.0.0.1')) {
+  const dbPath = process.env.FOODDRONE_DB_PATH || '';
+  if ((!url || url.includes('127.0.0.1')) && dbPath && getBuiltin) {
     try {
-      const path = await import('node:path');
-      const { DatabaseSync } = await import('node:sqlite');
-      const dbPath = path.join(process.cwd(), 'data', 'fooddrone-local.db');
-      const db = new DatabaseSync(dbPath);
-      (globalThis as any).__FOODDRONE_SHIM_DB__ = db;
+      const sqlite = getBuiltin('node:sqlite');
+      const db = new sqlite.DatabaseSync(dbPath);
+      bindShimDb(db);
     } catch (e) {
       console.warn('[sim] tidak bisa membuka DB shim lokal:', (e as Error).message);
     }
