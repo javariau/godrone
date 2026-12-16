@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
+import './customer-marketplace.css';
 
 export const metadata: Metadata = {
-  title: 'FoodDrone — Pesan-antar Makanan Drone (Demo)',
-  description: 'Demo kuliah: sistem pesan-antar makanan dengan drone simulasi.',
+  title: 'GoDrone — Pesan makanan, kami terbangkan',
+  description: 'Jelajahi restoran sekitar dan pesan makanan dengan pengantaran drone GoDrone.',
 };
 
 export const viewport: Viewport = {

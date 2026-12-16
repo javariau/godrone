@@ -2,7 +2,7 @@
 // (satu pintu, tanpa redirect); merchant/admin diarahkan ke dashboard masing-masing.
 import { redirect } from 'next/navigation';
 import { getSession } from '@/lib/session';
-import CatalogClient from './CatalogClient';
+import CatalogClient from './FoodGoCatalogClient';
 import LoginPage from './login/page';
 
 export default async function HomePage() {

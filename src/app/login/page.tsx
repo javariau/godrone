@@ -35,7 +35,7 @@ export default function LoginPage() {
       <div className="w-full max-w-sm">
         <div className="text-center mb-6">
           <div className="text-5xl mb-2">🛸</div>
-          <h1 className="text-2xl font-bold">FoodDrone</h1>
+          <h1 className="text-2xl font-bold">GoDrone</h1>
           <p className="text-sm text-neutral-500 mt-1">Pesan-antar makanan dengan drone — demo kuliah</p>
         </div>
 

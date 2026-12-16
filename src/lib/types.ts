@@ -41,6 +41,7 @@ export interface MenuItem {
   emoji: string;
   is_available: boolean;
   created_at: string;
+  image_url?: string | null;
 }
 
 export interface Transaction {
@@ -120,9 +121,9 @@ export const DRONE_STATUS_LABEL: Record<DroneStatus, string> = {
   maintenance: "Maintenance",
 };
 
-// Area operasi: Kampus Universitas Nusa Putra & Cisaat, Sukabumi
-export const MAP_CENTER: [number, number] = [-6.9055, 106.8732];
+// Area layanan demo: Kampus UI Depok (sesuai restoran dan armada seed lokal).
+export const MAP_CENTER: [number, number] = [-6.3645, 106.8314];
 export const MAP_BOUNDS: [[number, number], [number, number]] = [
-  [-6.925, 106.855], // Batas Barat Daya (Cibolang - Cisaat Selatan)
-  [-6.89, 106.895], // Batas Timur Laut (Cisaat Utara - Cibolang Kaler)
+  [-6.38, 106.81], // Batas Barat Daya area layanan kampus
+  [-6.35, 106.85], // Batas Timur Laut area layanan kampus
 ];
