@@ -1,0 +1,104 @@
+.auth-links {
+  margin: 18px 0 0;
+  color: #697184;
+  font-size: 12px;
+  text-align: center;
+}
+
+.auth-links a {
+  color: #ed5a25;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.auth-links a:hover {
+  text-decoration: underline;
+}
+
+.auth-feedback {
+  margin: 0;
+  border-radius: 8px;
+  background: #fff3e7;
+  color: #9a4e1b;
+  padding: 10px 12px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.auth-feedback.success {
+  background: #eaf7f0;
+  color: #24815a;
+}
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0;
+  color: #8a91a0;
+  font-size: 11px;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: #e8ebf0;
+}
+
+.google-button {
+  width: 100%;
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  border: 1px solid #dadce0;
+  border-radius: 6px;
+  background: #fff;
+  color: #3c4043;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.google-button:hover:not(:disabled) {
+  background: #f8faff;
+  border-color: #c7d2e7;
+}
+
+.google-button:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+
+.register-panel {
+  margin: 28px auto;
+}
+
+.register-panel .portal-brand {
+  margin-bottom: 30px;
+}
+
+.register-panel .login-copy h1 {
+  font-size: 34px;
+  letter-spacing: 0;
+}
+
+.load-more-row {
+  display: flex;
+  justify-content: center;
+  padding: 14px;
+  border-top: 1px solid #f1f2f4;
+}
+
+.order-next-step {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: #f5f7fa;
+  color: #697184;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+}

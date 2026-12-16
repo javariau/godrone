@@ -58,6 +58,7 @@ Isi `backend/.env`:
 ```env
 SUPABASE_URL=https://project-id.supabase.co
 SUPABASE_SECRET_KEY=server-secret-key
+SUPABASE_ANON_KEY=publishable-or-anon-key
 PORT=3001
 CORS_ORIGIN=http://localhost:5173
 ```
@@ -94,10 +95,11 @@ http://localhost:3001
 
 ## Penggunaan
 
-1. Buat atau gunakan akun melalui Supabase Authentication.
-2. Buka aplikasi frontend dan masuk menggunakan email dan password akun tersebut.
-3. Setelah login, portal merchant akan memuat merchant pertama yang tersedia di tabel `merchants`.
-4. Gunakan menu samping untuk mengelola profil restoran, menu, pesanan, pengiriman, transaksi, laporan, staf, dan pengaturan.
+1. Terapkan `supabase/migrations/202612170001_auth_usernames.sql` setelah tabel dasar dibuat.
+2. Aktifkan **Confirm email** di Supabase Authentication dan tambahkan URL portal, misalnya `http://localhost:5173/login?verified=1`, ke daftar Redirect URLs.
+3. Daftar memakai username, email, nomor HP, dan password. Data profil disinkronkan ke `public.users`; password hanya disimpan oleh Supabase Auth.
+4. Verifikasi email dari tautan yang dikirim, lalu masuk memakai username atau email dan password.
+5. Hubungkan akun ke restoran di `merchant_users` sebelum login. Setelah akses diberikan, gunakan menu samping untuk mengelola restoran.
 
 ## Perintah Build
 
@@ -122,3 +124,5 @@ npm start
 - `*.env` dan seluruh credential rahasia tidak boleh dikomit ke Git.
 - Gunakan secret key hanya pada backend.
 - Aktifkan dan sesuaikan Row Level Security Supabase sebelum aplikasi dipublikasikan.
+- Login username mencari email di backend dengan service key dan memverifikasi password melalui Supabase Auth; email akun tidak dikirim balik ke browser.
+- Validasi format dilakukan di backend. Query database menggunakan filter Supabase terparameterisasi dan UI React merender teks secara escaped; jangan render input pengguna dengan `dangerouslySetInnerHTML`.
