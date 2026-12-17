@@ -1,21 +1,12 @@
-// src/app.js
-import express from "express";
-import cors from "cors";
-import { mockAuth } from "./middlewares/mockAuth.js";
+// server.js
+import dotenv from "dotenv";
+import app from "./src/app.js";
 
-const app = express();
+dotenv.config();
 
-app.use(cors());
-app.use(express.json());
-app.use(mockAuth);
+const PORT = process.env.PORT || 5000;
 
-// Health check untuk memastikan koneksi jaringan lokal aman
-app.get("/api/health", (req, res) => {
-  res.json({
-    status: "ok",
-    service: "FoodDrone Backend API",
-    timestamp: new Date().toISOString(),
-  });
+// 0.0.0.0 mengizinkan akses dari perangkat lain di jaringan lokal (LAN/Wi-Fi)
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`Server FoodDrone berjalan di http://0.0.0:${PORT}`);
 });
-
-export default app;
